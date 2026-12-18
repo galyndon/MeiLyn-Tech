@@ -2,8 +2,8 @@
 
 | Idea | Paradigm | Lab | Interest | Feasibility | Status |
 | ---  |    ---   | --- |    ---   |     ---     |   ---  |
-| Traffic Sign Recognition With Transfer Learning | Transportation / Computer Vision | 03 | 3/5 | 3/5 | Shortlisted |
-| Identifying Invasive Plant Species Through Transfer Learning | Computer Vision / CNN | 02 | 3/5 | 3/5 | Shortlisted |
+| Traffic Sign Recognition With Transfer Learning | Transportation / Computer Vision | 03 | 5/5 | 3/5 | Shortlisted |
+| Identifying Invasive Plant Species Through Transfer Learning | Computer Vision / CNN | 02 | 5/5 | 3/5 | Shortlisted |
 | Filipino Sign Language Recognition Using Computer Vision | Accessibility / Computer Vision | 03 | 5/5 | 3/5 | Shortlisted |
 
 ---

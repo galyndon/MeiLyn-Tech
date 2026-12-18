@@ -1,0 +1,212 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{graphicx}
+
+\setlength{\paperwidth}{210mm}
+\setlength{\paperheight}{297mm}
+\ifdefined\pdfpagewidth \pdfpagewidth=\paperwidth \pdfpageheight=\paperheight \fi
+\ifdefined\pagewidth \pagewidth=\paperwidth \pageheight=\paperheight \fi
+\setlength{\hoffset}{0pt}
+\setlength{\voffset}{0pt}
+\setlength{\textwidth}{160mm}
+\setlength{\oddsidemargin}{\dimexpr 25mm - 1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{\dimexpr 20mm - 1in\relax}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{245mm}
+\setlength{\footskip}{12mm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{6pt}
+\setlength{\fboxrule}{0.5pt}
+\renewcommand{\arraystretch}{1.35}
+
+\newcommand{\hint}[1]{\textit{#1}}
+\newcommand{\tickbox}[1]{{\setlength{\unitlength}{1pt}\raisebox{-0.5pt}{\begin{picture}(8,8)\put(0,0){\framebox(8,8){}}#1\end{picture}}}}
+\newcommand{\no}{\tickbox{}}
+\newcommand{\yes}{\tickbox{\put(0,0.3){\makebox(8,8){\footnotesize$\times$}}}}
+\newcommand{\caps}[1]{\textbf{\footnotesize\MakeUppercase{#1}}}
+\newcommand{\fullbox}[1]{\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \setlength{\parskip}{3pt}#1}}}
+\newcommand{\field}[2]{\par\vspace{5pt}\fullbox{\caps{#1}\par\vspace{1pt}#2}\par}
+\newcommand{\writeline}[1]{\rule[-0.4ex]{#1}{0.4pt}}
+
+\makeatletter
+\newenvironment{topic}[6]{%
+  \expandafter\gdef\csname tb@title@#1\endcsname{#2}%
+  \expandafter\gdef\csname tb@lab@#1\endcsname{#3}%
+  \expandafter\gdef\csname tb@int@#1\endcsname{#5}%
+  \expandafter\gdef\csname tb@fea@#1\endcsname{#6}%
+  \clearpage
+  \noindent\rule{\linewidth}{1.2pt}\par\vspace{2pt}
+  \noindent\caps{Topic #1 \textbar\ #3 \textbar\ #4}\hfill\fbox{\textbf{Rank #1}}\par\vspace{4pt}
+  {\Large\bfseries #2\par}\vspace{6pt}
+  Team interest: \textbf{#5}/5\quad\textbar\quad Feasibility: \textbf{#6}/5\par\vspace{2pt}
+  \noindent\rule{\linewidth}{0.4pt}\par
+}{\par}
+\newcommand{\topicfield}[2]{\csname tb@#1@#2\endcsname}
+
+\def\ps@topicbank{%
+  \let\@oddhead\@empty \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize CCSFEN1L Software Engineering \textbar\ Topic Bank Submission
+    \textbar\ \TeamName\hfil Page \thepage\ of \pageref{tb@lastpage}}%
+  \let\@evenfoot\@oddfoot}
+\AtEndDocument{\label{tb@lastpage}}
+\makeatother
+\pagestyle{topicbank}
+
+\newcommand{\TeamName}{MeiLyn Tech}
+\newcommand{\Section}{BSCS241B}
+\newcommand{\Repository}{https://github.com/galyndon/MeiLyn-Tech}
+\newcommand{\DateSubmitted}{December 19, 2026}
+\newcommand{\Adviser}{Name of adviser (if already assigned)}
+\newcommand{\MemberOne}{Galindon, Lynette Grace L.}     \newcommand{\RoleOne}{Project Lead (Alt: Research Lead)}
+\newcommand{\MemberTwo}{Arandela, Jherrymei D.}         \newcommand{\RoleTwo}{Technical Lead (Alt: QA Data Lead)}
+\newcommand{\MemberThree}{Roasa, Andrei Joaquin M.}     \newcommand{\RoleThree}{Research Lead (Alt: QA Data Lead)}
+\newcommand{\MemberFour}{}                              \newcommand{\RoleFour}{}
+
+\begin{document}
+\thispagestyle{topicbank}
+
+\noindent\rule{\linewidth}{1.2pt}\par\vspace{4pt}
+\caps{CCSFEN1L Software Engineering \textbar\ 2nd Term, A.Y. 2026-2027}\par\vspace{6pt}
+{\LARGE\bfseries Topic Bank Submission\par}\vspace{4pt}
+{\large Three thesis ideas, ranked\par}\vspace{6pt}
+\noindent\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+\noindent\begin{tabular}{@{}p{33mm}p{122mm}@{}}
+  \textbf{Team name}      & \TeamName \\
+  \textbf{Section}        & \Section \\
+  \textbf{Repository}     & \texttt{\Repository} \\
+  \textbf{Adviser}        & \Adviser \\
+  \textbf{Date submitted} & \DateSubmitted \\
+\end{tabular}
+
+\vspace{8pt}
+\noindent\begin{tabular}{@{}p{93mm}p{62mm}@{}}
+  \hline
+  \caps{Member} & \caps{Role} \\ \hline
+  \MemberOne   & \RoleOne \\
+  \MemberTwo   & \RoleTwo \\
+  \MemberThree & \RoleThree \\
+  \MemberFour  & \RoleFour \\ \hline
+\end{tabular}
+
+\vspace{12pt}
+\fullbox{\caps{Instructions}\par\small
+  \begin{enumerate}
+    \setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item Choose your team's \textbf{three strongest ideas} from \texttt{TOPIC\_BANK.md} and rank them; Rank 1 is the topic you most want to propose.
+    \item Fill in every field for each topic, one page per topic. Write in plain, specific sentences, and replace all hint text in italics.
+    \item Cite at least \textbf{two sources} per topic in IEEE style for the closest existing work.
+    \item Score each topic from 1 to 5 for \textbf{team interest} and \textbf{feasibility} (data access, compute, and skills within one term).
+    \item Every member reviews the final version before submission (page \pageref{sec:signoff}).
+    \item Grading: 50 points for this submission and 50 points from the peer evaluation (see the rubric).
+  \end{enumerate}}
+
+\begin{topic}{1}{Identifying Invasive Plant Species Through Transfer Learning}{Lab 03}{Deep learning and computer vision}{5}{3}
+
+\field{Idea (one sentence)}{The team proposes to build and evaluate an image classification system that identifies invasive plant species using pretrained CNN models and visual characteristics (leaf shape, texture, and color) for environmental and agricultural management, measured by classification accuracy and macro F1-score.}
+
+\field{Problem it addresses}{Invasive plants can threaten native biodiversity and agricultural environments when they are not identified and managed early.}
+
+\field{Closest existing work}{
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] B. Espejo-Garcia, N. Mylonas, L. Athanasakos, S. Fountas, and I. Vasilakoglou, ``Towards weeds identification assistance through transfer learning,'' \textit{Computers and Electronics in Agriculture}, vol. 171, Art. no. 105306, 2020, doi: 10.1016/j.compag.2020.105306.
+    \item[{[2]}] E. Ta, ``Invasive species detection from RGB aerial imagery: Investigating links between plant characteristics and transfer learning success,'' M.S. thesis, Univ. of Hawai`i at Hilo, 2021. [Online]. Available: \texttt{https://www.proquest.com/openview/}\\
+    \texttt{6e74afa1c4eef9be95a736fc905d6478/1?pq-origsite=gscholar\&cbl=18750\&diss=y}
+  \end{enumerate}}
+
+\field{Data needed}{Public plant image datasets and locally collected images of selected invasive plant species.}
+
+\field{Compute needed}{\yes~Google Colab \quad \no~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: Python, Google Colab GPU, TensorFlow or PyTorch, and OpenCV.}
+
+\field{Biggest risk}{Similar-looking plant species and limited local image samples may reduce classification accuracy.}
+
+\field{Explanation of our work}{This idea was developed because invasive plant species can spread rapidly and disrupt local ecosystems and agricultural areas. The researchers sought to examine how artificial intelligence could make plant identification faster and more accessible. Accordingly, this project applies transfer learning to recognize invasive plant species through image classification.}
+\end{topic}
+
+\begin{topic}{2}{Filipino Sign Language Recognition Using Computer Vision}{Lab 03}{Deep learning and computer vision}{4}{3}
+
+\field{Idea (one sentence)}{The team proposes to construct and evaluate a computer vision model trained on labeled images and videos of selected Filipino Sign Language (FSL) signs to assist communication.}
+
+\field{Problem it addresses}{Users of Filipino Sign Language face a language barrier when trying to communicate with those who do not use sign language.}
+
+\field{Closest existing work}{
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] I. Tupal, M. Cabatuan, and M. Manguerra, ``Recognizing Filipino Sign Language with InceptionV3, LSTM, and GRU,'' in \textit{Proc. 2022 IEEE 14th International Conference on Humanoid, Nanotechnology, Information Technology, Communication and Control, Environment, and Management (HNICEM)}, 2022, pp. 1--5, doi: 10.1109/HNICEM57413.2022.10109284.
+    \item[{[2]}] G. K. R. Madrid, R. G. R. Villanueva, and M. V. C. Caya, ``Recognition of Dynamic Filipino Sign Language using MediaPipe and Long Short-Term Memory,'' in \textit{Proc. 2022 13th International Conference on Computing Communication and Networking Technologies (ICCCNT)}, 2022, pp. 1--6, doi: 10.1109/ICCCNT54827.2022.9984599.
+  \end{enumerate}}
+
+\field{Data needed}{Filipino Sign Language image or video datasets with labeled hand gestures.}
+
+\field{Compute needed}{\yes~Google Colab \quad \yes~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: Python, OpenCV, MediaPipe, TensorFlow or PyTorch.}
+
+\field{Biggest risk}{There may be few Filipino Sign Language datasets. Also, differences in the way the hands are moved and placed would affect accuracy.}
+
+\field{Explanation of our work}{This project was conceived with the goal of promoting accessible communication for all individuals. The researchers aim to investigate the application of computer vision to identify sign language gestures in order to bridge everyday communication gaps between FSL signers and non-signers.}
+\end{topic}
+
+\begin{topic}{3}{Traffic Sign Recognition With Transfer Learning}{Lab 03}{Deep learning and computer vision}{3}{3}
+
+\field{Idea (one sentence)}{The team proposes to build and evaluate a fine-tuned pretrained CNN compared with a baseline trained from scratch on the same data split for traffic sign recognition, measured by classification accuracy and macro F1-score.}
+
+\field{Problem it addresses}{Incorrect traffic sign recognition can affect road safety and the reliability of intelligent transportation systems.}
+
+\field{Closest existing work}{
+  \begin{enumerate}\small\setlength{\itemsep}{0pt}
+    \item[{[1]}] J. P. Q. Tomas, C. M. P. Legaspi, K. A. S. Dalangin, and G. P. Q. Lim, ``Traffic sign classification under varying lighting conditions in the Philippines using transfer learning with ResNet50 and Zero-DCE,'' \textit{Int. J. Adv. Comput. Sci. Appl.}, vol. 17, no. 3, p. 316, 2026. [Online]. Available: \texttt{https://thesai.org/Downloads/Volume17No3/}\\
+    \texttt{Paper\_27-Traffic\_Sign\_Classification\_Under\_Varying\_Lighting\_Conditions.pdf}
+    \item[{[2]}] X. R. Lim, C. P. Lee, K. M. Lim, T. S. Ong, A. Alqahtani, and M. Ali, ``Recent advances in traffic sign recognition: Approaches and datasets,'' \textit{Sensors}, vol. 23, no. 10, Art. no. 4674, May 2023, doi: 10.3390/s23104674.
+  \end{enumerate}}
+
+\field{Data needed}{Public traffic sign image datasets such as the German Traffic Sign Recognition Benchmark (GTSRB).}
+
+\field{Compute needed}{\yes~Google Colab \quad \no~Laptop \quad \no~Simulator \quad \no~Device (phone, microcontroller, sensor)\par
+  Details: Python, Google Colab GPU, TensorFlow or PyTorch, and OpenCV.}
+
+\field{Biggest risk}{Poor lighting, blurry images, and unusual viewing angles may reduce recognition accuracy.}
+
+\field{Explanation of our work}{This idea was selected because traffic signs can be difficult to detect under poor lighting or motion blur, which impacts road safety, particularly in Philippine urban environments. The researchers utilized AI-assisted brainstorming to refine the scope and formulate the comparative modeling approach.}
+\end{topic}
+
+\clearpage
+{\Large\bfseries Ranking Summary\par}\vspace{8pt}
+\noindent\begin{tabular}{@{}c p{58mm} l c c c@{}}
+  \hline
+  \caps{Rank} & \caps{Working title} & \caps{From} & \caps{Interest} & \caps{Feasibility} & \caps{Total} \\ \hline
+  1 & \topicfield{title}{1} & \topicfield{lab}{1} & \topicfield{int}{1} & \topicfield{fea}{1} & \the\numexpr\topicfield{int}{1}+\topicfield{fea}{1}\relax \\
+  2 & \topicfield{title}{2} & \topicfield{lab}{2} & \topicfield{int}{2} & \topicfield{fea}{2} & \the\numexpr\topicfield{int}{2}+\topicfield{fea}{2}\relax \\
+  3 & \topicfield{title}{3} & \topicfield{lab}{3} & \topicfield{int}{3} & \topicfield{fea}{3} & \the\numexpr\topicfield{int}{3}+\topicfield{fea}{3}\relax \\
+  \hline
+\end{tabular}
+
+\vspace{10pt}
+\field{Why Rank 1 is our first choice}{Identifying invasive plant species addresses ecological and agricultural risks in the Philippines using publicly available datasets and standard transfer learning methods, making it realistic to complete within one term. The team would switch to Rank 2 (Filipino Sign Language Recognition) if local plant samples prove insufficient or a well-labeled FSL dataset becomes readily available.}
+
+\vspace{14pt}
+{\large\bfseries Team Sign-off\par}\label{sec:signoff}\vspace{4pt}
+We confirm that every member has read this submission, that the ideas are our own, and that every source we used is cited.\par\vspace{10pt}
+{\renewcommand{\arraystretch}{1.2}%
+\noindent\begin{tabular}{@{}p{72mm}p{48mm}p{30mm}@{}}
+  \caps{Member} & \caps{Signature} & \caps{Date} \\ \hline
+  \MemberOne   & \makebox[45mm][c]{\includegraphics[height=7mm]{sig_galindon.png}} & Dec 19, 2026 \\[-1.5ex]
+               & \writeline{45mm} & \\[6pt]
+  \MemberTwo   & \makebox[45mm][c]{\includegraphics[height=7mm]{sig_arandela.png}} & Dec 19, 2026 \\[-1.5ex]
+               & \writeline{45mm} & \\[6pt]
+  \MemberThree & \makebox[45mm][c]{\includegraphics[height=6mm]{sig_roasa.png}} & Dec 19, 2026 \\[-1.5ex]
+               & \writeline{45mm} & \\
+\end{tabular}}
+
+\vspace{16pt}
+\fullbox{\caps{For the instructor}\par\vspace{4pt}
+  Decision:\quad \no~Approved as ranked \quad \no~Approved, use Rank \writeline{8mm} \quad \no~Revise and resubmit\par\vspace{10pt}
+  Remarks:\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{12pt}
+  \writeline{\linewidth}\par\vspace{14pt}
+  Signature \writeline{60mm}\hfill Date \writeline{35mm}}
+
+\end{document}
